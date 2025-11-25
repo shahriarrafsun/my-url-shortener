@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <style>
+      body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f4f7f9;
+        color: #333;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+      .container {
+        background-color: #ffffff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 500px;
+        text-align: center;
+      }
+      h2 {
+        color: #007bff;
+        margin-bottom: 30px;
+        font-size: 2em;
+        font-weight: 600;
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+      input[type="url"],
+      .container form > input {
+        padding: 12px 15px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: border-color 0.3s ease;
+        box-sizing: border-box; /* Important for padding/width */
+      }
+
+      input[type="url"]:focus,
+      .container form > input:focus {
+        border-color: #007bff;
+        outline: none;
+      }
+
+      button[type="submit"] {
+        background-color: #007bff;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.1s ease;
+        font-weight: bold;
+      }
+
+      button[type="submit"]:hover {
+        background-color: #0056b3;
+      }
+
+      button[type="submit"]:active {
+        transform: translateY(1px);
+      }
+
+      /* --- Short URL Display --- */
+      .short-url {
+        background-color: #e9f7ff;
+        border: 1px solid #b3e0ff;
+        padding: 15px;
+        border-radius: 8px;
+        word-wrap: break-word; /* Ensures long URLs wrap */
+        text-align: left;
+        font-size: 1.1em;
+      }
+
+      .short-url a {
+        color: #28a745; /* Success color for the link */
+        font-weight: bold;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .short-url a:hover {
+        color: #1e7e34;
+        text-decoration: underline;
+      }
+
+      /* --- Responsive Design (Optional, but good practice) --- */
+      @media (max-width: 600px) {
+        .container {
+          margin: 20px;
+          padding: 25px;
+          box-shadow: none; /* Less formal on mobile */
+        }
+        h2 {
+          font-size: 1.5em;
+        }
+        form {
+          flex-direction: column; /* Stacks input and button vertically */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>URL Shortener</h2>
+      <form method="POST">
+        {% csrf_token %}
+        {{ form.url }}
+        <button type="submit">Generate Short URL</button>
+      </form>
+      {% if short_url %}
+      <div class="short-url">
+        **Your short URL:** <a href="{{ request.scheme }}://{{ request.get_host }}/core/{{ short_url.short }}" target="_blank">
+          {{ request.scheme }}://{{ request.get_host }}/core/{{ short_url.short }}
+        </a>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
