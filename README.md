@@ -62,4 +62,4 @@ Ensure you have **Git** installed on your system.
 3.  Navigate into the project directory:
 
     ```bash
-    cd myurlshortener
+    cd my-url-shortener
